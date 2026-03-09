@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- Sidebar -->
+    <div class="col-md-2 sidebar">
+      <p class="text-secondary small px-2 mt-2 mb-1 text-uppercase fw-bold">Admin Menu</p>
+      <a href="{{ url_for('admin.dashboard') }}" class="active">
+        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+      </a>
+      <a href="{{ url_for('admin.companies') }}">
+        <i class="bi bi-building me-2"></i>Companies
+      </a>
+      <a href="{{ url_for('admin.students') }}">
+        <i class="bi bi-people me-2"></i>Students
+      </a>
+      <a href="{{ url_for('admin.drives') }}">
+        <i class="bi bi-briefcase me-2"></i>Placement Drives
+      </a>
+      <a href="{{ url_for('admin.applications') }}">
+        <i class="bi bi-file-earmark-text me-2"></i>Applications
+      </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-10 p-4">
+      <h3 class="fw-bold mb-4">Admin Dashboard</h3>
+
+      <!-- Stats Row -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-3">
+          <div class="card stat-card p-3" style="border-color:#0d6efd">
+            <div class="text-muted small">Total Students</div>
+            <div class="fs-2 fw-bold text-primary">{{ stats.total_students }}</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card stat-card p-3" style="border-color:#198754">
+            <div class="text-muted small">Total Companies</div>
+            <div class="fs-2 fw-bold text-success">{{ stats.total_companies }}</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card stat-card p-3" style="border-color:#fd7e14">
+            <div class="text-muted small">Placement Drives</div>
+            <div class="fs-2 fw-bold text-warning">{{ stats.total_drives }}</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card stat-card p-3" style="border-color:#6f42c1">
+            <div class="text-muted small">Total Applications</div>
+            <div class="fs-2 fw-bold" style="color:#6f42c1">{{ stats.total_applications }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second row -->
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card p-3">
+            <h6 class="fw-semibold">
+              <i class="bi bi-hourglass-split text-warning me-2"></i>Pending Company Approvals
+            </h6>
+            <div class="fs-3 fw-bold text-warning mb-2">{{ stats.pending_companies }}</div>
+            <a href="{{ url_for('admin.companies') }}" class="btn btn-warning btn-sm">
+              Review Now
+            </a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3">
+            <h6 class="fw-semibold">
+              <i class="bi bi-hourglass-split text-info me-2"></i>Pending Drive Approvals
+            </h6>
+            <div class="fs-3 fw-bold text-info mb-2">{{ stats.pending_drives }}</div>
+            <a href="{{ url_for('admin.drives') }}" class="btn btn-info btn-sm text-white">
+              Review Now
+            </a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3">
+            <h6 class="fw-semibold">
+              <i class="bi bi-patch-check-fill text-success me-2"></i>Students Selected
+            </h6>
+            <div class="fs-3 fw-bold text-success mb-2">{{ stats.selected_students }}</div>
+            <a href="{{ url_for('admin.applications') }}" class="btn btn-success btn-sm">
+              View All
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

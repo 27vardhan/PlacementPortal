@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Manage Drives{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-2 sidebar">
+      <p class="text-secondary small px-2 mt-2 mb-1 text-uppercase fw-bold">Admin Menu</p>
+      <a href="{{ url_for('admin.dashboard') }}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+      <a href="{{ url_for('admin.companies') }}"><i class="bi bi-building me-2"></i>Companies</a>
+      <a href="{{ url_for('admin.students') }}"><i class="bi bi-people me-2"></i>Students</a>
+      <a href="{{ url_for('admin.drives') }}" class="active"><i class="bi bi-briefcase me-2"></i>Placement Drives</a>
+      <a href="{{ url_for('admin.applications') }}"><i class="bi bi-file-earmark-text me-2"></i>Applications</a>
+    </div>
+
+    <div class="col-md-10 p-4">
+      <h3 class="fw-bold mb-4">Placement Drives</h3>
+
+      <div class="card">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th><th>Company</th><th>Job Title</th>
+                <th>Location</th><th>Salary</th><th>Deadline</th>
+                <th>Applicants</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for d in drives %}
+              <tr>
+                <td>{{ d['id'] }}</td>
+                <td class="fw-semibold">{{ d['company_name'] }}</td>
+                <td>{{ d['job_title'] }}</td>
+                <td>{{ d['location'] or '—' }}</td>
+                <td>{{ d['salary'] or '—' }}</td>
+                <td>{{ d['deadline'] or '—' }}</td>
+                <td>
+                  <span class="badge bg-primary">{{ d['applicant_count'] }}</span>
+                </td>
+                <td>
+                  {% if d['status'] == 'approved' %}
+                    <span class="badge bg-success">Approved</span>
+                  {% elif d['status'] == 'rejected' %}
+                    <span class="badge bg-danger">Rejected</span>
+                  {% elif d['status'] == 'closed' %}
+                    <span class="badge bg-secondary">Closed</span>
+                  {% else %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if d['status'] == 'pending' %}
+                    <a href="{{ url_for('admin.approve_drive', drive_id=d['id']) }}"
+                       class="btn btn-success btn-sm">Approve</a>
+                    <a href="{{ url_for('admin.reject_drive', drive_id=d['id']) }}"
+                       class="btn btn-danger btn-sm">Reject</a>
+                  {% else %}
+                    <span class="text-muted small">No action</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="9" class="text-center text-muted py-4">No placement drives found.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Company Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-2 sidebar">
+      <p class="text-secondary small px-2 mt-2 mb-1 text-uppercase fw-bold">Company Menu</p>
+      <a href="{{ url_for('company.dashboard') }}" class="active">
+        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+      </a>
+      <a href="{{ url_for('company.create_drive') }}">
+        <i class="bi bi-plus-circle me-2"></i>Post New Drive
+      </a>
+      <a href="{{ url_for('company.edit_profile') }}">
+        <i class="bi bi-person-gear me-2"></i>Edit Profile
+      </a>
+    </div>
+
+    <div class="col-md-10 p-4">
+      <!-- Company Header -->
+      <div class="d-flex justify-content-between align-items-start mb-4">
+        <div>
+          <h3 class="fw-bold mb-1">{{ company['company_name'] }}</h3>
+          <p class="text-muted mb-0">
+            <i class="bi bi-person me-1"></i>{{ current_user.name }} &nbsp;|&nbsp;
+            <i class="bi bi-telephone me-1"></i>{{ company['hr_contact'] or 'N/A' }}
+            {% if company['website'] %}
+              &nbsp;|&nbsp;
+              <a href="{{ company['website'] }}" target="_blank" class="text-decoration-none">
+                <i class="bi bi-globe me-1"></i>Website
+              </a>
+            {% endif %}
+          </p>
+        </div>
+        <a href="{{ url_for('company.create_drive') }}" class="btn btn-primary">
+          <i class="bi bi-plus-circle me-1"></i>Post New Drive
+        </a>
+      </div>
+
+      <!-- Drives -->
+      <h5 class="fw-semibold mb-3">Your Placement Drives</h5>
+
+      {% if drives %}
+      <div class="row g-3">
+        {% for d in drives %}
+        <div class="col-md-6">
+          <div class="card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h6 class="fw-bold mb-0">{{ d['job_title'] }}</h6>
+              {% if d['status'] == 'approved' %}
+                <span class="badge bg-success">Approved</span>
+              {% elif d['status'] == 'rejected' %}
+                <span class="badge bg-danger">Rejected</span>
+              {% elif d['status'] == 'closed' %}
+                <span class="badge bg-secondary">Closed</span>
+              {% else %}
+                <span class="badge bg-warning text-dark">Pending</span>
+              {% endif %}
+            </div>
+
+            <p class="text-muted small mb-1">
+              <i class="bi bi-geo-alt me-1"></i>{{ d['location'] or 'N/A' }}
+              &nbsp;|&nbsp;
+              <i class="bi bi-currency-rupee me-1"></i>{{ d['salary'] or 'N/A' }}
+            </p>
+            {% if d['deadline'] %}
+            <p class="text-danger small mb-1">
+              <i class="bi bi-calendar-x me-1"></i>Deadline: {{ d['deadline'] }}
+            </p>
+            {% endif %}
+            {% if d['eligibility'] %}
+            <p class="small mb-2 text-muted">
+              <i class="bi bi-mortarboard me-1"></i>{{ d['eligibility'] }}
+            </p>
+            {% endif %}
+
+            <div class="d-flex gap-2 flex-wrap mt-auto">
+              <a href="{{ url_for('company.view_applicants', drive_id=d['id']) }}"
+                 class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-people me-1"></i>Applicants ({{ d['applicant_count'] }})
+              </a>
+              <a href="{{ url_for('company.edit_drive', drive_id=d['id']) }}"
+                 class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-pencil me-1"></i>Edit
+              </a>
+              {% if d['status'] != 'closed' %}
+              <a href="{{ url_for('company.close_drive', drive_id=d['id']) }}"
+                 class="btn btn-outline-warning btn-sm"
+                 onclick="return confirm('Close this drive?')">
+                <i class="bi bi-x-circle me-1"></i>Close
+              </a>
+              {% endif %}
+              <a href="{{ url_for('company.delete_drive', drive_id=d['id']) }}"
+                 class="btn btn-outline-danger btn-sm"
+                 onclick="return confirm('Delete this drive?')">
+                <i class="bi bi-trash me-1"></i>Delete
+              </a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% else %}
+      <div class="text-center text-muted py-5">
+        <i class="bi bi-briefcase fs-1 d-block mb-2"></i>
+        No drives posted yet.
+        <a href="{{ url_for('company.create_drive') }}">Post your first drive!</a>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-2 sidebar">
+      <p class="text-secondary small px-2 mt-2 mb-1 text-uppercase fw-bold">Student Menu</p>
+      <a href="{{ url_for('student.dashboard') }}" class="active">
+        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+      </a>
+      <a href="{{ url_for('student.my_applications') }}">
+        <i class="bi bi-file-earmark-text me-2"></i>My Applications
+      </a>
+      <a href="{{ url_for('student.edit_profile') }}">
+        <i class="bi bi-person-gear me-2"></i>Edit Profile
+      </a>
+    </div>
+
+    <div class="col-md-10 p-4">
+
+      <!-- Student Header -->
+      <h3 class="fw-bold mb-1">Hello, {{ current_user.name }}! 👋</h3>
+      <p class="text-muted mb-4">
+        {{ student['branch'] or 'Branch N/A' }} &nbsp;|&nbsp;
+        Roll No: {{ student['roll_no'] or 'N/A' }} &nbsp;|&nbsp;
+        CGPA: {{ student['cgpa'] or 'N/A' }}
+      </p>
+
+      <!-- Summary Stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-3">
+          <div class="card stat-card p-3" style="border-color:#0d6efd">
+            <div class="text-muted small">Applied Drives</div>
+            <div class="fs-2 fw-bold text-primary">{{ my_applications | length }}</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card stat-card p-3" style="border-color:#198754">
+            <div class="text-muted small">Selected</div>
+            <div class="fs-2 fw-bold text-success">
+              {{ my_applications | selectattr('status', 'equalto', 'selected') | list | length }}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card stat-card p-3" style="border-color:#0dcaf0">
+            <div class="text-muted small">Shortlisted</div>
+            <div class="fs-2 fw-bold text-info">
+              {{ my_applications | selectattr('status', 'equalto', 'shortlisted') | list | length }}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card stat-card p-3" style="border-color:#fd7e14">
+            <div class="text-muted small">Open Drives</div>
+            <div class="fs-2 fw-bold text-warning">{{ approved_drives | length }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Available Drives -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-semibold mb-0">Available Placement Drives</h5>
+        <a href="{{ url_for('student.my_applications') }}" class="btn btn-outline-primary btn-sm">
+          <i class="bi bi-clock-history me-1"></i>View My Applications
+        </a>
+      </div>
+
+      {% if approved_drives %}
+      <div class="row g-3">
+        {% for d in approved_drives %}
+        <div class="col-md-6">
+          <div class="card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start mb-1">
+              <h6 class="fw-bold mb-0">{{ d['job_title'] }}</h6>
+              {% if d['id'] in applied_drive_ids %}
+                <span class="badge bg-success">Applied ✓</span>
+              {% endif %}
+            </div>
+            <p class="text-primary small fw-semibold mb-1">{{ d['company_name'] }}</p>
+            <p class="text-muted small mb-1">
+              <i class="bi bi-geo-alt me-1"></i>{{ d['location'] or 'N/A' }}
+              &nbsp;|&nbsp;
+              <i class="bi bi-currency-rupee me-1"></i>{{ d['salary'] or 'N/A' }}
+            </p>
+            {% if d['deadline'] %}
+            <p class="text-danger small mb-1">
+              <i class="bi bi-calendar-x me-1"></i>Deadline: {{ d['deadline'] }}
+            </p>
+            {% endif %}
+            {% if d['eligibility'] %}
+            <p class="small text-muted mb-2">
+              <i class="bi bi-mortarboard me-1"></i>{{ d['eligibility'] }}
+            </p>
+            {% endif %}
+
+            <div class="d-flex gap-2 mt-auto">
+              <a href="{{ url_for('student.drive_detail', drive_id=d['id']) }}"
+                 class="btn btn-outline-primary btn-sm">View Details</a>
+              {% if d['id'] not in applied_drive_ids %}
+                <a href="{{ url_for('student.apply', drive_id=d['id']) }}"
+                   class="btn btn-success btn-sm">Apply Now</a>
+              {% else %}
+                <button class="btn btn-secondary btn-sm" disabled>Already Applied</button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% else %}
+      <div class="text-center text-muted py-5">
+        <i class="bi bi-briefcase fs-1 d-block mb-2"></i>
+        No approved placement drives available right now. Check back later!
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}

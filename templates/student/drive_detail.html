@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ drive['job_title'] }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card p-4">
+
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <h3 class="fw-bold mb-1">{{ drive['job_title'] }}</h3>
+            <h5 class="text-primary mb-0">{{ drive['company_name'] }}</h5>
+          </div>
+          <span class="badge bg-success fs-6">Open</span>
+        </div>
+
+        <hr>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <p><i class="bi bi-geo-alt-fill text-danger me-2"></i>
+              <strong>Location:</strong> {{ drive['location'] or 'Not specified' }}
+            </p>
+            <p><i class="bi bi-currency-rupee text-success me-2"></i>
+              <strong>Salary / CTC:</strong> {{ drive['salary'] or 'Not disclosed' }}
+            </p>
+          </div>
+          <div class="col-md-6">
+            <p><i class="bi bi-calendar-x text-warning me-2"></i>
+              <strong>Deadline:</strong> {{ drive['deadline'] or 'No deadline set' }}
+            </p>
+            <p><i class="bi bi-mortarboard-fill text-info me-2"></i>
+              <strong>Eligibility:</strong> {{ drive['eligibility'] or 'Open to all branches' }}
+            </p>
+          </div>
+        </div>
+
+        {% if drive['job_description'] %}
+        <div class="mb-4">
+          <h5 class="fw-semibold">Job Description</h5>
+          <p class="text-muted">{{ drive['job_description'] }}</p>
+        </div>
+        {% endif %}
+
+        {% if drive['company_desc'] %}
+        <div class="mb-4">
+          <h5 class="fw-semibold">About {{ drive['company_name'] }}</h5>
+          <p class="text-muted">{{ drive['company_desc'] }}</p>
+        </div>
+        {% endif %}
+
+        <div class="d-flex gap-2">
+          {% if already_applied %}
+            <button class="btn btn-secondary btn-lg" disabled>
+              <i class="bi bi-check-circle me-2"></i>Already Applied
+            </button>
+          {% else %}
+            <a href="{{ url_for('student.apply', drive_id=drive['id']) }}"
+               class="btn btn-success btn-lg fw-semibold">
+              <i class="bi bi-send-fill me-2"></i>Apply Now
+            </a>
+          {% endif %}
+          <a href="{{ url_for('student.dashboard') }}"
+             class="btn btn-outline-secondary btn-lg">
+            <i class="bi bi-arrow-left me-1"></i>Back
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

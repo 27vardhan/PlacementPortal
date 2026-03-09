@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Company Registration{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card p-4">
+                <h4 class="fw-bold mb-1">
+                    <i class="bi bi-building-add text-primary me-2"></i>Company Registration
+                </h4>
+                <p class="text-muted small mb-4">
+                    Submit your registration. Admin will review and approve your account
+                    before you can log in.
+                </p>
+
+                <form method="POST" action="{{ url_for('auth.register_company') }}">
+
+                    <h6 class="text-muted fw-semibold mb-2">Login Account Details</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">HR Contact Name <span class="text-danger">*</span></label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email Address <span class="text-danger">*</span></label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password <span class="text-danger">*</span></label>
+                        <input type="password" name="password" class="form-control"
+                               minlength="6" required>
+                    </div>
+
+                    <hr>
+                    <h6 class="text-muted fw-semibold mb-2">Company Details</h6>
+                    <div class="mb-3">
+                        <label class="form-label">Company Name <span class="text-danger">*</span></label>
+                        <input type="text" name="company_name" class="form-control" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">HR Contact Number</label>
+                            <input type="text" name="hr_contact" class="form-control">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Company Website</label>
+                            <input type="url" name="website" class="form-control"
+                                   placeholder="https://example.com">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">About the Company</label>
+                        <textarea name="description" class="form-control" rows="3"
+                                  placeholder="Brief description of your company..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 fw-semibold mt-2">
+                        Submit Registration
+                    </button>
+                </form>
+
+                <p class="text-center mt-3 small">
+                    Already registered? <a href="{{ url_for('auth.login') }}">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
