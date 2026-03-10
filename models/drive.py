@@ -1,11 +1,5 @@
 def create_drive_table(cursor):
-    """
-    Creates the placement_drive table.
-    Each drive is posted by a company (linked via company_id).
-    status starts as 'pending' — admin must approve before students can see it.
-    Once approved, students can apply.
-    Company can close a drive at any time.
-    """
+
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS placement_drive (
             id              INTEGER PRIMARY KEY AUTOINCREMENT,

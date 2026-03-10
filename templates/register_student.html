@@ -9,52 +9,114 @@
                 <h4 class="fw-bold mb-1">
                     <i class="bi bi-person-plus-fill text-success me-2"></i>Student Registration
                 </h4>
-                <p class="text-muted small mb-4">Create your student account to apply for placement drives.</p>
+                <p class="text-muted small mb-4">
+                    Create your student account to apply for placement drives.
+                </p>
 
-                <form method="POST" action="{{ url_for('auth.register_student') }}">
+                <form method="POST" action="{{ url_for('auth.register_student') }}"
+                      novalidate>
 
                     <h6 class="text-muted fw-semibold mb-2">Account Details</h6>
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Full Name <span class="text-danger">*</span></label>
-                            <input type="text" name="name" class="form-control" required>
+                            <label class="form-label">
+                                Full Name <span class="text-danger">*</span>
+                            </label>
+                            <input type="text"
+                                   name="name"
+                                   class="form-control"
+                                   placeholder="e.g. Pranisha Goyal"
+                                   minlength="3"
+                                   maxlength="100"
+                                   pattern="[A-Za-z ]{3,100}"
+                                   title="Name must contain only letters and spaces (min 3 characters)"
+                                   required>
+                            <div class="form-text text-muted">
+                                Letters and spaces only.
+                            </div>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Email Address <span class="text-danger">*</span></label>
-                            <input type="email" name="email" class="form-control" required>
+                            <label class="form-label">
+                                Email Address <span class="text-danger">*</span>
+                            </label>
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   placeholder="e.g. student@example.com"
+                                   required>
                         </div>
                     </div>
+
                     <div class="mb-3">
-                        <label class="form-label">Password <span class="text-danger">*</span></label>
-                        <input type="password" name="password" class="form-control"
-                               minlength="6" required>
-                        <div class="form-text">Minimum 6 characters.</div>
+                        <label class="form-label">
+                            Password <span class="text-danger">*</span>
+                        </label>
+                        <input type="password"
+                               name="password"
+                               class="form-control"
+                               placeholder="Minimum 6 characters"
+                               minlength="6"
+                               maxlength="50"
+                               required>
+                        <div class="form-text text-muted">
+                            Must be at least 6 characters.
+                        </div>
                     </div>
 
                     <hr>
                     <h6 class="text-muted fw-semibold mb-2">Academic Details</h6>
+
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Roll Number</label>
-                            <input type="text" name="roll_no" class="form-control"
-                                   placeholder="e.g. 21CS001">
+                            <input type="text"
+                                   name="roll_no"
+                                   class="form-control"
+                                   placeholder="e.g. 22F3001888"
+                                   maxlength="20"
+                                   pattern="[A-Za-z0-9]{3,20}"
+                                   title="Roll number must be alphanumeric (3–20 characters)">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Branch / Department</label>
-                            <input type="text" name="branch" class="form-control"
-                                   placeholder="e.g. Computer Science">
+                            <input type="text"
+                                   name="branch"
+                                   class="form-control"
+                                   placeholder="e.g. Computer Science"
+                                   maxlength="100"
+                                   pattern="[A-Za-z ]{2,100}"
+                                   title="Branch must contain only letters and spaces">
                         </div>
                     </div>
+
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label class="form-label">CGPA</label>
-                            <input type="number" step="0.01" min="0" max="10"
-                                   name="cgpa" class="form-control" placeholder="e.g. 8.5">
+                            <input type="number"
+                                   name="cgpa"
+                                   class="form-control"
+                                   placeholder="e.g. 8.50"
+                                   step="0.01"
+                                   min="0.00"
+                                   max="10.00"
+                                   title="CGPA must be between 0.00 and 10.00">
+                            <div class="form-text text-muted">
+                                Between 0.00 and 10.00 only.
+                            </div>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Phone Number</label>
-                            <input type="text" name="phone" class="form-control"
-                                   placeholder="e.g. 9876543210">
+                            <input type="tel"
+                                   name="phone"
+                                   class="form-control"
+                                   placeholder="e.g. 9876543210"
+                                   pattern="[0-9]{10}"
+                                   minlength="10"
+                                   maxlength="10"
+                                   title="Phone number must be exactly 10 digits, numbers only">
+                            <div class="form-text text-muted">
+                                Exactly 10 digits, no spaces or symbols.
+                            </div>
                         </div>
                     </div>
 
@@ -64,7 +126,8 @@
                 </form>
 
                 <p class="text-center mt-3 small">
-                    Already registered? <a href="{{ url_for('auth.login') }}">Login here</a>
+                    Already registered?
+                    <a href="{{ url_for('auth.login') }}">Login here</a>
                 </p>
             </div>
         </div>

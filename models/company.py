@@ -1,9 +1,5 @@
 def create_company_table(cursor):
-    """
-    Creates the company table.
-    Each company is linked to a user account via user_id (foreign key).
-    approval_status starts as 'pending' until admin approves.
-    """
+
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS company (
             id              INTEGER PRIMARY KEY AUTOINCREMENT,

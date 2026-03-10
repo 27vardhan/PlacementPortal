@@ -19,7 +19,7 @@
 
     <div class="col-md-10 p-4">
 
-      <!-- Student Header -->
+      <!-- student header -->
       <h3 class="fw-bold mb-1">Hello, {{ current_user.name }}! 👋</h3>
       <p class="text-muted mb-4">
         {{ student['branch'] or 'Branch N/A' }} &nbsp;|&nbsp;
@@ -27,7 +27,7 @@
         CGPA: {{ student['cgpa'] or 'N/A' }}
       </p>
 
-      <!-- Summary Stats -->
+      <!-- summary stats -->
       <div class="row g-3 mb-4">
         <div class="col-md-3">
           <div class="card stat-card p-3" style="border-color:#0d6efd">
@@ -59,7 +59,7 @@
         </div>
       </div>
 
-      <!-- Available Drives -->
+      <!-- drives available -->
       <div class="d-flex justify-content-between align-items-center mb-3">
         <h5 class="fw-semibold mb-0">Available Placement Drives</h5>
         <a href="{{ url_for('student.my_applications') }}" class="btn btn-outline-primary btn-sm">

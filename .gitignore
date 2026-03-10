@@ -1,1 +1,5 @@
 .env
+__pycache__
+.app.py.swp
+database.db
+.DS_Store

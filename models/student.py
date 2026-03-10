@@ -1,10 +1,5 @@
 def create_student_table(cursor):
-    """
-    Creates the student table.
-    Each student is linked to a user account via user_id (foreign key).
-    resume stores only the filename of the uploaded file,
-    the actual file is saved in static/uploads/.
-    """
+
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS student (
             id      INTEGER PRIMARY KEY AUTOINCREMENT,

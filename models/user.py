@@ -4,10 +4,7 @@ from .db import get_db
 
 
 def create_user_table(cursor):
-    """
-    Creates the user table.
-    This is the shared login table for admin, company, and student.
-    """
+    # common table
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS user (
             id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -21,10 +18,7 @@ def create_user_table(cursor):
 
 
 def seed_admin():
-    """
-    Creates the default admin account if it doesn't already exist.
-    Admin is pre-existing in the system — no registration allowed for admin.
-    """
+
     conn   = get_db()
     cursor = conn.cursor()
 
@@ -35,19 +29,14 @@ def seed_admin():
     if not existing:
         cursor.execute(
             "INSERT INTO user (name, email, password_hash, role) VALUES (?, ?, ?, ?)",
-            ('Admin', 'admin@portal.com', generate_password_hash('admin123'), 'admin')
+            ('Admin', 'admin@iitm.in', generate_password_hash('iitm@123'), 'admin')
         )
         conn.commit()
-        print("Admin created → admin@portal.com / admin123")
+        print("Admin created → admin@iitm.in / iitm@123")
 
     conn.close()
 
 
-# ─────────────────────────────────────────────────────────
-# User class — required by Flask-Login to manage sessions
-# Flask-Login cannot work with raw sqlite3 rows directly,
-# so we wrap the row into this class
-# ─────────────────────────────────────────────────────────
 class User(UserMixin):
     def __init__(self, row):
         self.id      = row['id']
@@ -61,7 +50,6 @@ class User(UserMixin):
         return self._active
 
     def get_company(self):
-        """Fetch linked company profile for this user."""
         conn    = get_db()
         company = conn.execute(
             "SELECT * FROM company WHERE user_id = ?", (self.id,)
@@ -70,7 +58,6 @@ class User(UserMixin):
         return company
 
     def get_student(self):
-        """Fetch linked student profile for this user."""
         conn    = get_db()
         student = conn.execute(
             "SELECT * FROM student WHERE user_id = ?", (self.id,)

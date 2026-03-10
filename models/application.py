@@ -1,15 +1,5 @@
 def create_application_table(cursor):
-    """
-    Creates the application table.
-    Records every student application to a placement drive.
 
-    Key constraint: UNIQUE(student_id, drive_id)
-    This means the same student CANNOT apply to the same drive twice.
-    The database itself blocks duplicate applications — not just the code.
-
-    status flow: applied → shortlisted → selected / rejected
-    applied_on is automatically set to current datetime when row is created.
-    """
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS application (
             id         INTEGER PRIMARY KEY AUTOINCREMENT,

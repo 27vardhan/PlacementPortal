@@ -7,23 +7,17 @@ from models.application import create_application_table
 
 
 def init_db():
-    """
-    Creates all database tables and seeds the admin.
-    Called once when the Flask app starts in app.py.
-    """
+
     conn   = get_db()
     cursor = conn.cursor()
 
-    # Tables must be created in this order
-    # because foreign keys reference earlier tables
-    create_user_table(cursor)           # no dependencies
-    create_company_table(cursor)        # depends on user
-    create_student_table(cursor)        # depends on user
-    create_drive_table(cursor)          # depends on company
-    create_application_table(cursor)    # depends on student + drive
+    create_user_table(cursor)
+    create_company_table(cursor)
+    create_student_table(cursor)
+    create_drive_table(cursor)
+    create_application_table(cursor)
 
     conn.commit()
     conn.close()
 
-    # Seed admin after tables exist
     seed_admin()

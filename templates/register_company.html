@@ -14,46 +14,104 @@
                     before you can log in.
                 </p>
 
-                <form method="POST" action="{{ url_for('auth.register_company') }}">
+                <form method="POST" action="{{ url_for('auth.register_company') }}"
+                      novalidate>
 
                     <h6 class="text-muted fw-semibold mb-2">Login Account Details</h6>
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">HR Contact Name <span class="text-danger">*</span></label>
-                            <input type="text" name="name" class="form-control" required>
+                            <label class="form-label">
+                                HR Contact Name <span class="text-danger">*</span>
+                            </label>
+                            <input type="text"
+                                   name="name"
+                                   class="form-control"
+                                   placeholder="e.g. Rahul Sharma"
+                                   minlength="3"
+                                   maxlength="100"
+                                   pattern="[A-Za-z ]{3,100}"
+                                   title="Name must contain only letters and spaces"
+                                   required>
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Email Address <span class="text-danger">*</span></label>
-                            <input type="email" name="email" class="form-control" required>
+                            <label class="form-label">
+                                Email Address <span class="text-danger">*</span>
+                            </label>
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   placeholder="e.g. hr@company.com"
+                                   required>
                         </div>
                     </div>
+
                     <div class="mb-3">
-                        <label class="form-label">Password <span class="text-danger">*</span></label>
-                        <input type="password" name="password" class="form-control"
-                               minlength="6" required>
+                        <label class="form-label">
+                            Password <span class="text-danger">*</span>
+                        </label>
+                        <input type="password"
+                               name="password"
+                               class="form-control"
+                               placeholder="Minimum 6 characters"
+                               minlength="6"
+                               maxlength="50"
+                               required>
+                        <div class="form-text text-muted">
+                            Must be at least 6 characters.
+                        </div>
                     </div>
 
                     <hr>
                     <h6 class="text-muted fw-semibold mb-2">Company Details</h6>
+
                     <div class="mb-3">
-                        <label class="form-label">Company Name <span class="text-danger">*</span></label>
-                        <input type="text" name="company_name" class="form-control" required>
+                        <label class="form-label">
+                        Company Name <span class="text-danger">*</span>
+                        </label>
+                        <input type="text"
+                               name="company_name"
+                               class="form-control"
+                               placeholder="e.g. Infosys Ltd."
+                               minlength="2"
+                               maxlength="150"
+                               required>
                     </div>
+
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">HR Contact Number</label>
-                            <input type="text" name="hr_contact" class="form-control">
+                            <label class="form-label">HR Contact Number<span class="text-danger">*</span></label>
+                            <input type="tel"
+                                   name="hr_contact"
+                                   class="form-control"
+                                   placeholder="e.g. 9876543210"
+                                   pattern="[0-9]{10}"
+                                   minlength="10"
+                                   maxlength="10"
+                                   title="Phone number must be exactly 10 digits, numbers only"
+                                   required>
+                            <div class="form-text text-muted">
+                                Exactly 10 digits, no spaces or symbols.
+                            </div>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Company Website</label>
-                            <input type="url" name="website" class="form-control"
-                                   placeholder="https://example.com">
+                            <input type="url"
+                                   name="website"
+                                   class="form-control"
+                                   placeholder="https://example.com"
+                                   title="Enter a valid URL starting with https://">
                         </div>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">About the Company</label>
-                        <textarea name="description" class="form-control" rows="3"
-                                  placeholder="Brief description of your company..."></textarea>
+                        <textarea name="description"
+                                  class="form-control"
+                                  rows="3"
+                                  maxlength="500"
+                                  placeholder="Brief description of your company (max 500 characters)..."></textarea>
+                        <div class="form-text text-muted">
+                            Maximum 500 characters.
+                        </div>
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100 fw-semibold mt-2">
@@ -62,7 +120,8 @@
                 </form>
 
                 <p class="text-center mt-3 small">
-                    Already registered? <a href="{{ url_for('auth.login') }}">Login here</a>
+                    Already registered?
+                    <a href="{{ url_for('auth.login') }}">Login here</a>
                 </p>
             </div>
         </div>
